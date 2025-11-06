@@ -6,8 +6,10 @@
 //
 
 import Foundation
+import AVMacros
 
-struct MDBMovieCredits: Decodable {
+@SnakeCaseDecodable
+struct MDBMovieCredits {
     let id: Int
     let cast: [MDBCastMember]
     let crew: [MDBCrewMember]

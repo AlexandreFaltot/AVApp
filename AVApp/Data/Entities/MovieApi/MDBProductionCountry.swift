@@ -6,13 +6,10 @@
 //
 
 import Foundation
+import AVMacros
 
-struct MDBProductionCountry: Codable {
+@SnakeCaseDecodable
+struct MDBProductionCountry {
     let iso3166_1: String
     let name: String
-
-    enum CodingKeys: String, CodingKey {
-        case iso3166_1 = "iso_3166_1"
-        case name
-    }
 }

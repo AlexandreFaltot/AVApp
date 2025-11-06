@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		60BB501F2EBCA3E700A57695 /* AVMacros in Frameworks */ = {isa = PBXBuildFile; productRef = 60BB501E2EBCA3E700A57695 /* AVMacros */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		6068941B2E97989700453F53 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		606894042E97989600453F53 /* AVApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AVApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6068941A2E97989700453F53 /* AVAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AVAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		606894242E97989700453F53 /* AVAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AVAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		60BB501C2EBCA3A700A57695 /* AVMacros */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = AVMacros; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -34,6 +39,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Resources/Secrets.xcconfig,
 			);
 			target = 606894032E97989600453F53 /* AVApp */;
 		};
@@ -65,6 +71,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				60BB501F2EBCA3E700A57695 /* AVMacros in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,9 +95,11 @@
 		606893FB2E97989600453F53 = {
 			isa = PBXGroup;
 			children = (
+				60BB501C2EBCA3A700A57695 /* AVMacros */,
 				606894062E97989600453F53 /* AVApp */,
 				6068941D2E97989700453F53 /* AVAppTests */,
 				606894272E97989700453F53 /* AVAppUITests */,
+				60BB501D2EBCA3DB00A57695 /* Frameworks */,
 				606894052E97989600453F53 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,6 +112,13 @@
 				606894242E97989700453F53 /* AVAppUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		60BB501D2EBCA3DB00A57695 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -125,6 +141,7 @@
 			);
 			name = AVApp;
 			packageProductDependencies = (
+				60BB501E2EBCA3E700A57695 /* AVMacros */,
 			);
 			productName = AVApp;
 			productReference = 606894042E97989600453F53 /* AVApp.app */;
@@ -184,7 +201,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
+				LastUpgradeCheck = 2610;
 				TargetAttributes = {
 					606894032E97989600453F53 = {
 						CreatedOnToolsVersion = 26.0.1;
@@ -416,6 +433,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -477,6 +495,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
@@ -607,6 +626,13 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		60BB501E2EBCA3E700A57695 /* AVMacros */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AVMacros;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 606893FC2E97989600453F53 /* Project object */;
 }

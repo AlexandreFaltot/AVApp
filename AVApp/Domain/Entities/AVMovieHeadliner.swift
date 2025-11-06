@@ -5,8 +5,10 @@
 //  Created by Alexandre Faltot on 13/10/2025.
 //
 
+import AVMacros
 import Foundation
 
+@Clonable
 struct AVMovieHeadliner: Identifiable, Hashable {
     let id: Int
     let characterName: String
@@ -40,6 +42,6 @@ extension AVMovieHeadliner {
 }
 
 extension Array where Element == AVMovieHeadliner {
-    static var tenHeadlinersMock: [AVMovieHeadliner] { (0..<10).map { _ in AVMovieHeadliner.mock } }
+    static var tenHeadlinersMock: [AVMovieHeadliner] { (0..<10).map { .mock.copy(id: $0) } }
 }
 #endif

@@ -42,7 +42,7 @@ struct GenreRepositoryTests {
 
 // MARK: - Mock Data Helpers
 fileprivate extension Array where Element == MDBGenre {
-    static var mockTenGenre: [MDBGenre] = (0..<10).map { MDBGenre(id: $0, name: "Genre \($0)") }
+    static var mockTenGenre: [MDBGenre] = (0..<10).map { .mock.copy(id: $0, name: "Genre \($0)") }
 }
 
 fileprivate extension MDBGenreResponse {

@@ -5,8 +5,10 @@
 //  Created by Alexandre Faltot on 10/10/2025.
 //
 
+import AVMacros
 import Foundation
 
+@Clonable
 struct AVMovieDetails {
     let id: Int
     let title: String

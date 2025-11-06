@@ -25,7 +25,11 @@ final class Module {
     ///   - dependency: The dependency to register
     ///
     func register<T>(_ type: T.Type = T.self, in scope: Scope = \.single, _ dependency: @escaping (any Container) throws -> T) {
-        try! self[keyPath: scope].register(type, dependency)
+        do {
+            try self[keyPath: scope].register(type, dependency)
+        } catch {
+            fatalError("Unable to register type \(type)")
+        }
     }
 
     ///
@@ -35,7 +39,11 @@ final class Module {
     /// - Returns: The found dependency
     ///
     func resolve<T>(scope: Scope = \.single) -> T {
-        return try! self[keyPath: scope].resolve(T.self)
+        do {
+            return try self[keyPath: scope].resolve(T.self)
+        } catch {
+            fatalError("Unable to resolve type \(T.self)")
+        }
     }
 }
 
@@ -66,6 +74,7 @@ extension Module {
 
     #if DEBUG
     func registerPreviewsDependencies() {
+        register(URLSession.self) { _ in URLSession.shared }
         register(ImageCacheManager.self) { _ in ImageCacheManager() }
         register(NetworkCacheManager.self) { _ in NetworkCacheManager() }
         register(RestClientProtocol.self) { _ in RestClient(urlSession: .shared) }

@@ -30,10 +30,12 @@ struct AVHeadlinerSnapshotView: View {
 }
 
 #if DEBUG
+private let previewData: AVMovieHeadliner = .mock.copy(name: "New name")
+
 #Preview {
     PreviewContainer {
         VStack {
-            AVHeadlinerSnapshotView(headliner: .mock)
+            AVHeadlinerSnapshotView(headliner: previewData)
         }
     }
 }

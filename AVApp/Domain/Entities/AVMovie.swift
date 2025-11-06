@@ -6,7 +6,9 @@
 //
 
 import Foundation
+import AVMacros
 
+@Clonable
 struct AVMovie: Identifiable {
     let id: Int
     let title: String
@@ -90,16 +92,7 @@ extension AVMovie {
 
 extension Collection where Element == AVMovie {
     static var mockTenMovies: [AVMovie] {
-        (0..<10).map { index in
-            AVMovie(id: index,
-                    title: "Title \(index)",
-                    posterFilePath: "/sprAGPxYPxLkcDqNK29SCGURTrp.jpg",
-                    releaseDate: Date(),
-                    genres: ["Genre \(index)"],
-                    rating: 2.562,
-                    numberOfRatings: 60,
-                    synopsis: "Synopsis \(index)")
-        }
+        (0..<10).map { .mock.copy(id: $0, title: "Title \($0, default: "0")") }
     }
 }
 #endif
